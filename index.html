@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <title>katools — Free AI Tools Hub for Everyone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <!-- 3D WebGL Background Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Floating 3D Cursor Job Tooltip -->
+  <div id="cursor-tooltip" class="cursor-tooltip hidden">
+    <div class="tooltip-badge">3D JOB PREVIEW</div>
+    <div id="tooltip-title" class="tooltip-title"></div>
+    <div id="tooltip-job" class="tooltip-job"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="brand-orb"></div>
+      <span>katools <span class="accent">3D</span></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#top-five" class="nav-tab-link active" data-view="home">Top 10 Ultra AI</a>
+      <a href="#all-tools" class="nav-tab-link" data-view="home">All AI Tools</a>
+      <a href="#guides-view" class="nav-tab-link" data-view="guides">📘 Student &amp; Device Guides</a>
+      <a href="#youtube-helper" class="nav-tab-link" data-view="home">YouTube Helper</a>
+    </nav>
+    <div class="nav-badge">100% FREE FOR STUDENTS</div>
+  </header>
+
+  <main class="container">
+    <!-- Top Student Helper Banner -->
+    <div class="helper-banner">
+      <div>
+        <strong>🎓 New to AI or GitHub?</strong> Click any website in our
+        <button class="inline-link-btn" id="open-guides-top">Step-by-Step Student Guides</button>
+        to learn how to upload projects, host websites, or download/use videos.
+      </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-pill">✨ Built by Kavin B · Information Technology · Dhanalakshmi Srinivasan University</div>
+      <h1 class="hero-title">
+        Discover &amp; Use <span class="gradient-text">Free AI Tools</span><br />
+        for Every Job
+      </h1>
+      <p class="hero-subtitle">
+        Built for school &amp; college students. Hover over any 3D tool to see what job it does,
+        and browse by category—from downloading YouTube videos to writing essays and coding.
+      </p>
+    </section>
+
+    <!-- Top 5 Ultra AI Tools Section -->
+    <section id="top-five" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">⚡ ALL-IN-ONE POWERHOUSES</span>
+          <h2>Top 10 Ultra AI Tools</h2>
+          <p>These 10 free AI tools—including hidden gems—can handle almost any job: writing, studying, coding, research, and design.</p>
+        </div>
+      </div>
+      <div id="top-five-grid" class="top-five-grid"></div>
+    </section>
+
+    <!-- YouTube & Media Quick Helper -->
+    <section id="youtube-helper" class="section">
+      <div class="yt-helper-card tilt-card" data-job="Paste any YouTube link to open a free, no-ads downloader or AI summarizer.">
+        <div class="yt-helper-content">
+          <span class="section-tag">🎬 FRIEND'S FAVORITE</span>
+          <h2>YouTube Video Downloader &amp; AI Summarizer</h2>
+          <p>Paste a YouTube video link below to download it for free or summarize it with AI—no signup needed.</p>
+          <div class="yt-input-row">
+            <input type="text" id="yt-link-input" placeholder="Paste YouTube link here (https://youtube.com/watch?v=...)" />
+            <button id="yt-download-btn" class="btn-primary">Open Free Downloader</button>
+            <button id="yt-summary-btn" class="btn-secondary">Summarize with AI</button>
+          </div>
+          <p id="yt-status" class="yt-status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Free AI Tools Section -->
+    <section id="all-tools" class="section">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">🌐 COMPLETE 3D DIRECTORY</span>
+          <h2>All Free AI Tools (<span id="tool-count">0</span>)</h2>
+          <p>Move your cursor over any 3D model card to see its job, then click to learn how to use it.</p>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div id="category-filters" class="category-filters"></div>
+
+      <!-- Tools Grid -->
+      <div id="tools-grid" class="tools-grid"></div>
+      <div id="no-results" class="no-results hidden">
+        <p>No tools found for that search. Try another keyword like "video", "study", or "image".</p>
+      </div>
+    </section>
+
+    <!-- Bottom Student Helper Banner -->
+    <div class="helper-banner bottom-helper">
+      <div>
+        <strong>🚀 Ready to publish your project?</strong> Check the
+        <button class="inline-link-btn" id="open-guides-bottom">GitHub &amp; Website Step-by-Step Guides</button>
+        for beginner-friendly instructions.
+      </div>
+    </div>
+  </main>
+
+  <!-- Extra Page: Student Guides & GitHub Integration -->
+  <section id="guides-view" class="container hidden">
+    <div class="hero" style="padding-bottom: 1.5rem;">
+      <div class="hero-pill">📘 Step-by-Step Beginner Guides</div>
+      <h1 class="hero-title">How to Integrate &amp; Use <span class="gradient-text">Any Website</span></h1>
+      <p class="hero-subtitle">
+        Click any website below to see exact step-by-step instructions for uploading your project,
+        hosting it for free, or integrating videos and AI tools.
+      </p>
+    </div>
+    <div id="guides-grid" class="tools-grid"></div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <button class="btn-secondary" id="back-to-tools">← Back to All 120 Free Tools</button>
+    </div>
+  </section>
+
+  <!-- Tool Detail / How-To-Use Modal -->
+  <div id="tool-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close">✕</button>
+      <div class="modal-header">
+        <div id="modal-icon" class="modal-icon"></div>
+        <div>
+          <span id="modal-category" class="modal-category"></span>
+          <h3 id="modal-title"></h3>
+        </div>
+        <span id="modal-price" class="price-badge">100% FREE</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <h4>🎯 What Job It Does</h4>
+          <p id="modal-job"></p>
+        </div>
+        <div class="modal-section">
+          <h4>📘 How to Use It (Beginner Guide)</h4>
+          <ol id="modal-steps"></ol>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          Open Free Tool ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="tools-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
